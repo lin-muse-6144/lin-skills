@@ -25,15 +25,15 @@ description: 口播课程视频的包装剪辑规范（HyperFrames / ChatCut）�
 
 ### ChatCut（真时间线）
 
-- HyperFrames 工程、帧缓存、临时目录放在空间充足的磁盘，渲染临时目录指向工程目录下的 tmp。
+- ChatCut 工程、素材和缓存放在空间充足的磁盘，工程文件与原始素材分开保存、便于退回。
 - 经本地 MCP/CLI 操作时间线，不点鼠标界面。
-- HyperFrames 工程不能原样导入 ChatCut（只认 Premiere/达芬奇/Final Cut XML 和剪映草稿）。迁移等于重建：导入无包装原始口播 + SRT 字幕，标题卡动画在 ChatCut 里重做，视觉接近但不逐像素一致。原工程保留不覆盖，可退回。用户 2026-12-26 决定不迁移三条旧工程，ChatCut 只试剪新版。
+- HyperFrames 工程不能原样导入 ChatCut（只认 Premiere/达芬奇/Final Cut XML 和剪映草稿）。迁移等于重建：导入无包装原始口播 + SRT 字幕，标题卡动画在 ChatCut 里重做，视觉接近但不逐像素一致。原工程保留不覆盖，可退回。旧工程是否迁移由用户当次决定，不默认全量迁移。
 - 建项目时要打开窗口（openWindow），否则界面「最近」为空、用户看不见，以为没建。另复制一份工程文件到成片同文件夹给用户，并说明副本是快照、界面里继续改的是活工程、副本不自动同步。
 - 素材原片若已烧字幕，不要再叠字幕轨，避免双层字幕；交付时说明字幕是原片的。
 
 ### 通用接入
 
-- PowerShell 读中文文件加 UTF-8 输出编码；复杂脚本先写文件再 SCP 运行，避免嵌套引号错误。私钥、工程口令不外发、不在回复中展示。
+- 终端读中文文件时确认 UTF-8 编码；复杂脚本先写成文件再运行，避免嵌套引号错误。私钥、口令等凭证不外发、不在回复中展示。
 
 ## 总体风格
 
@@ -89,7 +89,7 @@ description: 口播课程视频的包装剪辑规范（HyperFrames / ChatCut）�
 
 ## 名牌、声音与音乐
 
-- 人物战绩名牌开场出现，结尾不再出现战绩。文案：刘伟／客可多咨询创始人／「12万+付费学员」／百万粉丝商业IP。名牌在左边，开头标题卡晚一点出，先出战绩不要挤在一起。名牌框贴合内容，不过大不过小。
+- 人物战绩名牌开场出现，结尾不再出现战绩。文案按用户当次提供的人物信息填写，格式为：姓名／身份或机构／核心战绩／账号定位；不编造战绩数字。名牌在左边，开头标题卡晚一点出，先出战绩不要挤在一起。名牌框贴合内容，不过大不过小。
 - 口播声音偏小就放大并限幅不爆音（约 -13.5 LUFS 量级，真峰值留余量）。
 - 配乐按用户当次要求，用户明确去掉的不要擅自加回，平淡节奏纯音乐、低音量不压口播；用户说不用就去掉。
 
@@ -106,12 +106,6 @@ description: 口播课程视频的包装剪辑规范（HyperFrames / ChatCut）�
 - 逐项核对：字幕字形清晰无乱码无背景、标题断行一行优先语意自然、标题时机对齐口播、清单单行累积无灰字、小字只列多点不复述、标题小字不重复不混、左组离人物近且不挡脸不压头不挡字幕、叠字线叠素材溢出、动画不重复且表达清楚、转场无残影跳帧、推拉幅度小、音量放大不爆、音乐有无符合该条决定。
 - 渲染后从成片抽帧复核，不只看渲染前 snapshot。发现问题改完重渲再查改动处及同类处。
 - 汇报简短：改了什么、成片在哪、请用户看哪几处。被批评简短认错马上改，不争辩、不长篇解释。
-
-## Available connectors
-
-- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
-
-- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
 
 ## Alternatives for better results
 
